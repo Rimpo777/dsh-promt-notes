@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.agent-teams/
+reports/
+data.json
+data.json.*
+*.log
+*.tmp
+.DS_Store
+.github-token
+.github-deploy-key*
+*.pem
+.env
+.env.*

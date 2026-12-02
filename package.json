@@ -1,0 +1,58 @@
+{
+  "name": "dsh-promt-notes",
+  "version": "1.0.2",
+  "private": true,
+  "description": "Promt notes — локальный блокнот промтов для DeepSeek Harness",
+  "type": "module",
+  "main": "./index.mjs",
+  "icon": "./assets/icon.svg",
+  "exports": {
+    ".": "./index.mjs",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.mjs",
+    "lib",
+    "client.js",
+    "assets",
+    "locale",
+    "cordis.patch.yml",
+    "README.md",
+    "INSTALL.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "check": "node scripts/check-bundle.mjs",
+    "portable": "node scripts/package.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  },
+  "author": "Rimpo777",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Rimpo777/dsh-promt-notes.git"
+  },
+  "homepage": "https://github.com/Rimpo777/dsh-promt-notes#readme",
+  "bugs": {
+    "url": "https://github.com/Rimpo777/dsh-promt-notes/issues"
+  }
+}
